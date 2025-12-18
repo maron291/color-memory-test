@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name ="viewport" content="width=device-width, initial-scale=1.0">
+<title>グロ探実験</title>
+</head>
+<body>
+  <div id="screen">
+    <h1>実験の説明</h1>
+    <p>
+これから実験を行います。<br>
+      次のページで文が表示されるので、3分間で番号の付いた単語をできる限り覚えてください。<br>
+      その後formsへ移行したら2分間で問題に回答してください。(2分はご自身で計ってください）<br>
+      ボタンを押すと開始します。
+  </p>
+    <button onclick="startExperiment()">スタート</button>
+  </div>
+
+  <script>
+    const patterns = [
+      { img: "letter1.jpg", 
+form: "https://forms.office.com/Pages/ResponsePage.aspx?id=3meRRyNrWEOYBlpq_Yo7xLA61S-fKdpOr6Kyw-Lr0u1UQzdFR09FWTJDREZISjAyUjVEOUxBOThVVS4u" },
+      { img: "letter2.jpg", 
+form: "https://forms.office.com/Pages/ResponsePage.aspx?id=3meRRyNrWEOYBlpq_Yo7xLA61S-fKdpOr6Kyw-Lr0u1UQzJVTDlXRE8zWVU3VE5ZMFBRVFpLRlQ0Vy4u" },
+      { img: "letter3.jpg", 
+form: "https://forms.office.com/Pages/ResponsePage.aspx?id=3meRRyNrWEOYBlpq_Yo7xLA61S-fKdpOr6Kyw-Lr0u1URVZSSlVEMENaUlI1NjBKNVI5TTMwS1E1VC4u" },
+      { img: "letter4.jpg", 
+form: "https://forms.office.com/Pages/ResponsePage.aspx?id=3meRRyNrWEOYBlpq_Yo7xLA61S-fKdpOr6Kyw-Lr0u1UMktRWjZWUE5PTUJFMjhMMjNZVkNVOURKWC4u" }
+    ];
+
+    function startExperiment() {
+      const selected = patterns[Math.floor(Math.random() * patterns.length)];
+      const screen = document.getElementById("screen");
+      screen.innerHTML = `
+        <h2>文章を読み、記憶してください（3分）</h2>
+        <p id="timer">残り 180 秒</p>
+        <embed src="${selected.img}" width="100%" height="400px">
+      `;
+
+      let timeLeft = 180;
+      const timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").innerText = `残り ${timeLeft} 秒`;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          window.location.href = selected.form ;
+        }
+      }, 1000);
+    };
+      </script>
+</body>
+</html>
